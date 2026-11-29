@@ -14,17 +14,13 @@ print(unique_char)
 vocab_size = len(unique_char)
 print(vocab_size)
 
-# ====================================================================
-# STRING TO INTEGER
-# ====================================================================
+# ==============  STRING TO INTEGER ============== 
 
 stoi = {}
 for i, ch in enumerate(unique_char):
     stoi[ch] = i
 
-# ====================================================================
-# INTEGER TO STRING
-# ====================================================================
+# ==============  INTEGER TO STRING ============== 
 
 itos = {}
 for i, ch in enumerate(unique_char):
@@ -33,9 +29,7 @@ for i, ch in enumerate(unique_char):
 
 user_input = "i love deep learning"
 
-# ====================================================================
-# ENCODE
-# ====================================================================
+# ==============  ENCODE ============== 
 
 def encode_func(data):
     encode = []
@@ -48,9 +42,7 @@ def encode_func(data):
 encoded_valued = encode_func(user_input)
 print(encoded_valued)
 
-# ====================================================================
-# DECODE
-# ====================================================================
+# ==============  DECODE ============== 
 
 def decode_func(data):
     decode = []
@@ -59,17 +51,12 @@ def decode_func(data):
         decode.append(itos[int(token_ids)])
     return "".join(decode)
 
-# ====================================================================
-# TENSOR
-# ====================================================================
+# ============== TENSOR ============== 
 
 data = torch.tensor(encoded_valued, dtype= torch.long)
 print(data)
 
-
-# ====================================================================
-# HYPERPARAMTER
-# ====================================================================
+# ============== HYPERPARAMTER ==============
 
 block_size = 4          # Tokens in each sequence
 batch_size = 4          # Sequences in one batch
@@ -102,7 +89,7 @@ x_batch, y_batch = batch_func()
 print(x_batch.shape)
 
 
-# ========= Embedding =============
+# ============== Embedding ==============
 
 class Emb_Object(nn.Module):
     def __init__(self):
@@ -122,7 +109,7 @@ class Emb_Object(nn.Module):
 
         return combined_emb
 
-# ===== SINGLE HEAD ATTENTION =============
+# ============== SINGLE HEAD ATTENTION ==============
 
 class single_attention_head(nn.Module):
     def __init__(self):
@@ -160,7 +147,7 @@ class single_attention_head(nn.Module):
 
         return Att_Output
 
-# ====== MULTI HEAD ATTENTION =============
+# ============== MULTI HEAD ATTENTION ==============
 
 class multi_head_attention(nn.Module):
     def __init__(self):
@@ -186,7 +173,7 @@ class multi_head_attention(nn.Module):
         return output
 
 
-# ===== Residual and Norm Layer 1 =============
+# ============== RESIDUAL AND NORM LAYER 1 ==============
 
 class lnl1_class(nn.Module):
     def __init__(self):
@@ -201,7 +188,7 @@ class lnl1_class(nn.Module):
         return norm1
 
 
-# ===== Feed Forward Network =============
+# ============== FEED FORWARD NETWORK ==============
 
 class ffn_class(nn.Module):
     def __init__(self):
@@ -220,7 +207,7 @@ class ffn_class(nn.Module):
         return ffn
 
 
-# ========== Residual and Norm Layer 2 ======================
+# ============== RESIDUAL AND NORM LAYER 2 ==============
 
 class lnl2_class(nn.Module):
     def __init__(self):
@@ -234,7 +221,8 @@ class lnl2_class(nn.Module):
         return lnl2
 
 
-# ========== Language Model Head ======================
+# ============== LANGUAGE MODEL HEAD ==============
+
 class lm_head_class(nn.Module):
     def __init__(self):
         super().__init__()
@@ -246,7 +234,8 @@ class lm_head_class(nn.Module):
 
         return logits
 
-# ============== MiniGPT =======================
+# ============== MiniGPT ==============
+
 class TinyGPT(nn.Module):
     def __init__(self):
         super().__init__()
@@ -293,7 +282,7 @@ optimizer = torch.optim.AdamW(
     lr=learning_rate
 )
 
-# INSIDE LOOP — Calculate every step
+# ============== TRAINING MiniGPT ==============
 for step in range(epochs):
 
     logits = model(x_batch)  # Fresh prediction
@@ -313,7 +302,7 @@ for step in range(epochs):
         print(f"Step {step}: Loss = {loss.item():.4f}")
 
 
-# PREDICTION VS TARGET
+# ============== PREDICTION VS TARGET ==============
 
 model.eval()
 print(model.eval())
@@ -328,7 +317,7 @@ with torch.no_grad():
     # Select the highest-scoring character ID
     predicted_ids = torch.argmax(logits, dim=-1)
 
-# Display first 3 sequences
+# ============== Display FIRST 3 SEQUENCES ==============
 for i in range(3):
 
     input_text = decode_func(x_batch[i])
