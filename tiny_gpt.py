@@ -89,7 +89,7 @@ x_batch, y_batch = batch_func()
 print(x_batch.shape)
 
 
-# ============== Embedding ==============
+# ============== EMBEDDING ==============
 
 class Emb_Object(nn.Module):
     def __init__(self):
